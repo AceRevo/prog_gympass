@@ -1,9 +1,9 @@
 public class Gimnasio {
 
     //Declaracion de variables, respectivas para codigo y nombre.
+
     /*
     Descriocion de la clase:
-
     -Gimnasio debe contener un nombre y codigo para cada socio, se realizara socio[]listaSocios para listar la cantidad de socios en el gimnasio
         al igual que sala para saber cuantos socios ocupan o estan en la sala "x".
 
@@ -13,13 +13,13 @@ public class Gimnasio {
     public String nombre;
 
     //Variables del tipp Array
-    private Socio[]listaSocios;
-    private Sala[]listaSalas;
+    private Socio[] listaSocios;
+    private Sala[] listaSalas;
     private int responsableId;
-    private  boolean existeSocio = true;
+    private boolean existeSocio = true;
 
     //Contructor de Gimnasio.
-    public Gimnasio(String codigo, String nombre){
+    public Gimnasio(String codigo, String nombre) {
 
 
         this.codigo = codigo;
@@ -55,9 +55,43 @@ public class Gimnasio {
         return false;
     }
 
-    //Metodo adicional existeSocio , por default false.
-    private boolean existeSocio(int numeroSocio) {
+    //Metodo nuevo expulsarSocio recorrera la lista de socios para ver cual expulsar de la lista.
+    public Socio expulsarSocio(int numero) {
+
+        for (int i = 0; i < listaSocios.length; i++) {
+            if (listaSocios[i] != null && listaSocios[i].getNumeroSocio() == numero) {
+                Socio socioEliminado = listaSocios[i];
+                listaSocios[i] = null;
+
+                // Si el responsable es expulsado, resetear responsableId
+                if (responsableId == numero) {
+                    responsableId = -1;
+                }
+
+                return socioEliminado;
+            }
+        }
+        return null;
+    }
+
+    //Metodo nuevo añadido para comprobar si xiste x socio en nuestra lista de socios
+    public boolean existeSocio(int numero) {
+        //Recorrido de la listaSocios
+        for (Socio socio : listaSocios) {
+            if (socio != null && socio.getNumeroSocio() == numero) {
+                return true;
+            }
+        }
         return false;
     }
 
+    //Metodo nuevo añadido para designar responsable en base al numero que tiene el socio.
+    public boolean designarResponsable(int numeroSocio) {
+
+        if (existeSocio(numeroSocio)) {
+            responsableId = numeroSocio;
+            return true;
+        }
+        return false;
+    }
 }
