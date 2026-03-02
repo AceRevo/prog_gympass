@@ -17,6 +17,7 @@ public class Gimnasio {
     private Sala[] listaSalas;
     private int responsableId;
     private boolean existeSocio = true;
+    final int SOCIO[]CANTIDAD_SOCIOS = 12;
 
     //Contructor de Gimnasio.
     public Gimnasio(String codigo, String nombre) {
